@@ -509,8 +509,8 @@ export default function CameraScreen({ onResult, onBack }) {
         const isDog = detections.some(d => d.class === 'dog');
         if (!isDog) {
           const BLOCKED_CLASSES = ['chair', 'couch', 'bed', 'dining table', 'potted plant', 'car', 'book', 'handbag', 'backpack', 'laptop', 'cell phone', 'remote', 'keyboard', 'mouse', 'clock', 'vase', 'bottle', 'cup', 'bowl', 'sink', 'toilet', 'tv'];
-          const hasConfidentNonDog = detections.some(d =>
-            (d.class === 'person' && d.score > 0.7) ||
+          const hasConfidentNonDog = detections.some(d => 
+            (d.class === 'person' && d.score > 0.7) || 
             (BLOCKED_CLASSES.includes(d.class) && d.score > 0.4)
           );
           if (hasConfidentNonDog) {
@@ -580,14 +580,14 @@ export default function CameraScreen({ onResult, onBack }) {
         ctx.drawImage(img, sx, sy, size, size, 0, 0, 224, 224)
         setUploadedImage(dataUrl)
         setUploadedCanvas(offscreen)
-
+        
         if (objectModelRef.current) {
           objectModelRef.current.detect(offscreen, 20, 0.1).then((detections) => {
             const isDog = detections.some(d => d.class === 'dog');
             if (!isDog) {
               const BLOCKED_CLASSES = ['chair', 'couch', 'bed', 'dining table', 'potted plant', 'car', 'book', 'handbag', 'backpack', 'laptop', 'cell phone', 'remote', 'keyboard', 'mouse', 'clock', 'vase', 'bottle', 'cup', 'bowl', 'sink', 'toilet', 'tv'];
-              const hasConfidentNonDog = detections.some(d =>
-                (d.class === 'person' && d.score > 0.7) ||
+              const hasConfidentNonDog = detections.some(d => 
+                (d.class === 'person' && d.score > 0.7) || 
                 (BLOCKED_CLASSES.includes(d.class) && d.score > 0.4)
               );
               if (hasConfidentNonDog) {
@@ -690,7 +690,7 @@ export default function CameraScreen({ onResult, onBack }) {
             <button className="ui-close-btn" onClick={onBack}>✕</button>
           </div>
           <p className="ui-subtitle">
-            {loadingModel ? 'Loading AI model...' : dogStatusMessage ? <span style={{ color: 'black' }}>Kindly upload a photo of suspected canine ringworm.</span> : 'Point your camera at a skin lesion and capture it.'}
+            {loadingModel ? 'Loading AI model...' : dogStatusMessage ? <span style={{color: 'black'}}>Please upload a photo of a dog.</span> : 'Point your camera at a skin lesion and capture it.'}
           </p>
         </div>
 
@@ -704,10 +704,10 @@ export default function CameraScreen({ onResult, onBack }) {
               <div className="corner br" />
             </div>
           )}
-
+          
           {!uploadedImage && (
             <button className="ui-upload-pill" onClick={() => fileInputRef.current?.click()}>
-              Upload From Gallery
+              Upload From Gallery 
               <svg className="upload-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="17 8 12 3 7 8"></polyline>
@@ -727,7 +727,7 @@ export default function CameraScreen({ onResult, onBack }) {
             </div>
           )}
           {dogStatusMessage && (
-            <div className="model-error-banner" style={{ backgroundColor: '#ff9800', marginTop: '10px' }}>
+            <div className="model-error-banner" style={{backgroundColor: '#ff9800', marginTop: '10px'}}>
               {dogStatusMessage}
             </div>
           )}
@@ -746,7 +746,7 @@ export default function CameraScreen({ onResult, onBack }) {
             </div>
           ) : (
             <div className="shutter-btn-wrap">
-              <button
+              <button 
                 className={`ui-shutter-btn ${capturing ? 'capturing' : ''}`}
                 onClick={runScreening}
                 disabled={!hasPermission || capturing || loadingModel}
